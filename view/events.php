@@ -33,6 +33,7 @@ try {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -80,7 +81,7 @@ try {
                             <span><?= htmlspecialchars($event['location']) ?></span>
                             <p><?= htmlspecialchars($event['description']) ?></p>
 
-                            <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $event['created_by']): ?>
+                            <?php if (isset($_SESSION['user_id']) && $_SESSION['user_tipo'] == 1): ?>
                                 <form action="../controller/eventController.php?action=delete" method="POST" style="margin-top: 1em;">
                                     <input type="hidden" name="event_id" value="<?= $event['id'] ?>" />
                                     <button type="submit" onclick="return confirm('¿Seguro que deseas eliminar este evento?');">
@@ -89,9 +90,9 @@ try {
                                 </form>
 
                                 <!-- Botón Editar agregado -->
-                                <button class="edit-event-btn" 
-                                        data-event-id="<?= $event['id'] ?>" 
-                                        style="margin-top: 0.5em;">
+                                <button class="edit-event-btn"
+                                    data-event-id="<?= $event['id'] ?>"
+                                    style="margin-top: 0.5em;">
                                     Editar evento
                                 </button>
                             <?php endif; ?>
@@ -190,31 +191,32 @@ try {
     </div>
 
     <script>
-    document.querySelectorAll('.edit-event-btn').forEach(button => {
-        button.addEventListener('click', () => {
-            const eventId = button.getAttribute('data-event-id');
-            
-            // Buscar el contenedor del evento
-            const eventSection = button.closest('.event-item');
-            
-            // Obtener datos visibles del evento
-            const title = eventSection.querySelector('h2').textContent.trim();
-            const datetime = eventSection.getAttribute('data-event-datetime');
-            const location = eventSection.querySelector('span').textContent.trim();
-            const description = eventSection.querySelectorAll('p')[1].textContent.trim();
+        document.querySelectorAll('.edit-event-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const eventId = button.getAttribute('data-event-id');
 
-            // Mostrar el formulario
-            const form = document.getElementById('edit-event-form');
-            form.style.display = 'block';
+                // Buscar el contenedor del evento
+                const eventSection = button.closest('.event-item');
 
-            // Setear valores en el formulario
-            document.getElementById('edit-event-id').value = eventId;
-            document.getElementById('edit-event-title').value = title;
-            document.getElementById('edit-event-datetime').value = datetime;
-            document.getElementById('edit-event-location').value = location;
-            document.getElementById('edit-event-description').value = description;
+                // Obtener datos visibles del evento
+                const title = eventSection.querySelector('h2').textContent.trim();
+                const datetime = eventSection.getAttribute('data-event-datetime');
+                const location = eventSection.querySelector('span').textContent.trim();
+                const description = eventSection.querySelectorAll('p')[1].textContent.trim();
+
+                // Mostrar el formulario
+                const form = document.getElementById('edit-event-form');
+                form.style.display = 'block';
+
+                // Setear valores en el formulario
+                document.getElementById('edit-event-id').value = eventId;
+                document.getElementById('edit-event-title').value = title;
+                document.getElementById('edit-event-datetime').value = datetime;
+                document.getElementById('edit-event-location').value = location;
+                document.getElementById('edit-event-description').value = description;
+            });
         });
-    });
     </script>
 </body>
+
 </html>
