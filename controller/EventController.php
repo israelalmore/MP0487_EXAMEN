@@ -81,12 +81,12 @@ class EventController
 
             $event_id = intval($_POST['event_id']);
 
-            $stmt = $this->conn->prepare("DELETE FROM events WHERE id = ? AND created_by = ?");
+            $stmt = $this->conn->prepare("DELETE FROM events WHERE id = ? ");
             if (!$stmt) {
                 throw new Exception("Error al preparar consulta: " . $this->conn->error);
             }
 
-            $stmt->bind_param("ii", $event_id, $_SESSION['user_id']);
+            $stmt->bind_param("i", $event_id);
 
             if (!$stmt->execute()) {
                 throw new Exception("Error al eliminar evento: " . $stmt->error);
@@ -210,4 +210,3 @@ switch ($action) {
         header("Location: ../view/events.php?error=1");
         exit();
 }
-?>

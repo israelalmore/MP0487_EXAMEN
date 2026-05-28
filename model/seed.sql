@@ -12,15 +12,21 @@ SET time_zone = "+00:00";
 -- Delete existing data (optional - comment out if you want to keep existing records)
 -- DELETE FROM events;
 -- DELETE FROM users;
+-- DELETE FROM user_type;
 -- ALTER TABLE users AUTO_INCREMENT = 1;
 -- ALTER TABLE events AUTO_INCREMENT = 1;
+-- ALTER TABLE user_type AUTO_INCREMENT = 1;
 
-INSERT INTO `users` (`id`, `name`, `email`, `password`, `path_pfp`, `created_at`) VALUES
-(1, 'admin', 'admin@email.com', '123admin', NULL, NOW()),
-(2, 'john_fighter', 'john@email.com', 'password123', '1234567890_profile1.jpg', NOW()),
-(3, 'maria_coach', 'maria@email.com', 'securepass456', '1234567891_profile2.png', NOW()),
-(4, 'alex_promoter', 'alex@email.com', 'promo789', NULL, NOW()),
-(5, 'sarah_trainer', 'sarah@email.com', 'trainer2024', '1234567892_profile3.jpg', NOW());
+INSERT INTO `user_type` (`id`, `user_tipo`) VALUES
+(1, 1),
+(2, 2);
+
+INSERT INTO `users` (`id`, `name`, `email`, `password`, `path_pfp`, `created_at`, `user_tipo`) VALUES
+(1, 'admin', 'admin@email.com', '123admin', NULL, NOW(), 1),
+(2, 'john_fighter', 'john@email.com', 'password123', '1234567890_profile1.jpg', NOW(), 2),
+(3, 'maria_coach', 'maria@email.com', 'securepass456', '1234567891_profile2.png', NOW(), 1),
+(4, 'alex_promoter', 'alex@email.com', 'promo789', NULL, NOW(), 2),
+(5, 'sarah_trainer', 'sarah@email.com', 'trainer2024', '1234567892_profile3.jpg', NOW(), 2);
 
 -- ========================================
 -- EVENTS TABLE - Sample Data (5 records)

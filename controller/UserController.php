@@ -32,7 +32,7 @@ class UserController
                 throw new Exception("Username1 and password are required");
             }
 
-            $stmt = $this->conn->prepare("SELECT id, name FROM users WHERE name=? AND password=?");
+            $stmt = $this->conn->prepare("SELECT id, name, user_tipo FROM users WHERE name=? AND password=?");
             $stmt->bind_param("ss", $username, $password);
             $stmt->execute();
             $result = $stmt->get_result();
@@ -43,9 +43,11 @@ class UserController
                 $_SESSION["user"] = $username;
                 $_SESSION["user_name"] = $username;
                 $_SESSION["user_id"] = $row['id'];
+                $_SESSION["user_tipo"] = $row['user_tipo'];
                 header("Location: ../view/profile.php");
                 exit();
             } else {
+
                 throw new Exception("Username2 or password incorrect");
             }
         } catch (Exception $e) {
@@ -72,6 +74,7 @@ class UserController
             $username = $_POST["user"] ?? '';
             $password = $_POST["password"] ?? '';
             $email = $_POST["email"] ?? '';
+            $user_tipo = (int) 2;
 
             if (empty($username) || empty($password) || empty($email)) {
                 throw new Exception("All fields are required");
@@ -110,8 +113,8 @@ class UserController
                 }
             }
 
-            $stmt = $this->conn->prepare("INSERT INTO users (name, password, email, path_pfp) VALUES (?, ?, ?, ?)");
-            $stmt->bind_param("ssss", $username, $password, $email, $nombre_final);
+            $stmt = $this->conn->prepare("INSERT INTO users (name, password, email, path_pfp, user_tipo) VALUES (?, ?, ?, ?, ?)");
+            $stmt->bind_param("ssssi", $username, $password, $email, $nombre_final, $user_tipo);
 
             if ($stmt->execute()) {
                 $_SESSION["success"] = "User registered successfully";
@@ -138,6 +141,7 @@ class UserController
             $username = $_POST["user"] ?? '';
             $password = $_POST["password"] ?? '';
             $email = $_POST["email"] ?? '';
+            $user_tipo = (int) 1;
 
             if (empty($username) || empty($password) || empty($email)) {
                 throw new Exception("All fields are required");
@@ -176,8 +180,9 @@ class UserController
                 }
             }
 
-            $stmt = $this->conn->prepare("INSERT INTO users (name, password, email, path_pfp) VALUES (?, ?, ?, ?)");
-            $stmt->bind_param("ssss", $username, $password, $email, $nombre_final);
+            $stmt = $this->conn->prepare("INSERT INTO users (name, password, email, path_pfp, user_tipo) VALUES (?, ?, ?, ?, ?)");
+            var_dump($user_tipo);
+            $stmt->bind_param("ssssi", $username, $password, $email, $nombre_final, $user_tipo);
 
             if ($stmt->execute()) {
                 $_SESSION["success"] = "Admin registered successfully";
@@ -205,7 +210,7 @@ class UserController
             }
 
             $user = $_POST['name'] ?? '';
-            
+
             if (empty($user)) {
                 throw new Exception("Usuario no especificado");
             }
@@ -281,14 +286,14 @@ class UserController
             $stmt->bind_param("sss", $new_name, $new_email, $current_user);
             $stmt->execute();
             $result = $stmt->get_result();
-            
+
             if ($result->num_rows > 0) {
                 throw new Exception("Username or email already exists");
             }
 
             $stmt = $this->conn->prepare("UPDATE users SET name=?, email=? WHERE name=?");
             $stmt->bind_param("sss", $new_name, $new_email, $current_user);
-            
+
             if ($stmt->execute()) {
                 $_SESSION["user"] = $new_name;
                 $_SESSION["user_name"] = $new_name;
@@ -429,4 +434,3 @@ switch ($action) {
         header("Location: ../view/profile.php");
         exit();
 }
-?>
